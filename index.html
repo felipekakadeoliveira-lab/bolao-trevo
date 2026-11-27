@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bolão Trevo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--p:#1B4DDB;--pd:#0E2F8F;--pl:#EAF0FF;--g:#0DA05A;--gd:#077A43;--gl:#E7F7EE;--gold:#F5B400;--goldd:#B07E00;--goldl:#FFF6D6;--ink:#141821;--mut:#6B7280;--line:#E9ECF0;--red:#E5484D;--redl:#FDECEC;--amb:#B76E00;--ambl:#FFF4DE}
+html,body{background:#EEF1F6;font-family:Nunito,system-ui,-apple-system,sans-serif;color:var(--ink);font-size:17px;line-height:1.35}
+button,input,select{font:inherit;color:inherit}
+.phone{max-width:430px;margin:0 auto;min-height:100vh;background:#fff;position:relative;padding-bottom:100px;box-shadow:0 0 40px rgba(0,0,0,.06)}
+.phone.nonav{padding-bottom:24px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);min-height:68px}
+.brand{display:flex;gap:10px;align-items:center}
+.brand b{font-size:18px;font-weight:900;display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:14px;font-weight:700}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#12B76A,#0B7F48);color:#fff;font-weight:900;display:grid;place-items:center;font-size:24px;flex:none;position:relative}
+.logo:after{content:'';display:none;position:absolute;top:-6px;right:-6px;color:var(--gold);font-size:18px;text-shadow:0 1px 2px rgba(0,0,0,.15)}
+.logo.xl{width:88px;height:88px;border-radius:28px;font-size:48px;margin:0 auto 14px;box-shadow:0 12px 28px rgba(13,160,90,.3)}
+.logo.xl:after{font-size:34px;top:-12px;right:-12px}
+.avatar{width:44px;height:44px;border-radius:50%;border:0;background:var(--pl);color:var(--p);font-weight:900;font-size:18px;cursor:pointer}
+.top.simple b{font-size:19px;font-weight:900}
+.back{width:44px;height:44px;border-radius:50%;border:0;background:#F3F4F6;font-size:22px;font-weight:900;cursor:pointer}
+.pad{padding:18px}
+h2{font-size:21px;font-weight:900}
+.mut{color:var(--mut)}
+.sec-h{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}
+.sec-h.s{margin-top:22px}
+/* hero */
+.hero{background:radial-gradient(circle at 85% 10%,rgba(245,180,0,.35),transparent 40%),linear-gradient(145deg,#2457E6,#0B2577);color:#fff;border-radius:24px;padding:20px;box-shadow:0 12px 26px rgba(27,77,219,.3);position:relative;overflow:hidden}
+.hero.green{background:linear-gradient(145deg,#0FA95E,#067341);box-shadow:0 12px 26px rgba(13,160,90,.25)}
+.hero-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.18);padding:6px 12px;border-radius:99px;font-weight:800;font-size:14px}
+.pill.gold{background:var(--gold);color:#3A2A00}
+.hero-draw{font-size:22px;font-weight:900;margin:14px 0 2px}
+.hero-sub{font-size:14px;font-weight:700;opacity:.85;margin-bottom:12px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero-grid div{background:rgba(255,255,255,.13);border-radius:16px;padding:12px}
+.hero-grid small{display:block;font-size:13px;opacity:.92;font-weight:700}
+.hero-grid b{font-size:20px;font-weight:900;white-space:nowrap}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.cd div{background:#fff;color:var(--pd);border-radius:14px;text-align:center;padding:8px 0}
+.hero.green .cd div{color:var(--gd)}
+.cd b{font-size:25px;font-weight:900;display:block;line-height:1.1}
+.cd small{font-size:12px;font-weight:800;color:var(--mut)}
+.cd .full{grid-column:1/-1;padding:12px;font-weight:900;font-size:16px}
+/* picker */
+.count{background:#F3F4F6;border-radius:99px;padding:6px 14px;font-weight:900;font-size:15px}
+.count.ok{background:var(--gl);color:var(--gd)}
+.count.ok.s{background:var(--goldl);color:var(--goldd)}
+.key{display:flex;gap:6px;align-items:center;justify-content:center;background:#F7F8FB;border-radius:20px;padding:12px 8px;margin-bottom:6px}
+.key .sep{width:2px;height:34px;background:#DDE1E7;margin:0 4px;border-radius:2px}
+.slot{width:44px;height:44px;border-radius:50%;border:2px dashed #CDD3DB;display:grid;place-items:center;font-weight:900;font-size:17px;color:#C2C7CE;flex:none}
+.slot.f{border:0;background:var(--p);color:#fff;box-shadow:0 4px 10px rgba(27,77,219,.3)}
+.sslot{width:46px;height:46px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#A8AFB9;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:#E3E7EC;flex:none;padding-top:4px}
+.sslot.f{background:var(--gold);color:#3A2A00}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.ball{aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:900;font-size:17px;cursor:pointer;transition:transform .12s,background .12s;padding:0}
+.ball:active{transform:scale(.92)}
+.ball.on{background:var(--p);border-color:var(--p);color:#fff;transform:scale(1.05);box-shadow:0 4px 12px rgba(27,77,219,.35)}
+.stars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.star{aspect-ratio:1;border:0;background:#EEF0F4;font-weight:900;font-size:17px;cursor:pointer;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);padding-top:6px;transition:transform .12s,background .12s;color:#4B5563}
+.star:active{transform:scale(.9)}
+.star.on{background:var(--gold);color:#3A2A00;transform:scale(1.06)}
+.mini{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.mb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:var(--pl);color:var(--p);flex:none}
+.ms{width:38px;height:38px;display:grid;place-items:center;font-weight:900;font-size:13px;background:var(--gold);color:#3A2A00;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);padding-top:4px;flex:none}
+.mb.hit{background:var(--p);color:#fff}
+.mb.miss{background:#F1F3F5;color:#A3A9B2}
+.ms.miss{background:#E5E8EC;color:#A3A9B2}
+.ms.hit{background:var(--gold)}
+.mb.w{background:#fff;color:var(--pd)}
+.mb.lg{width:38px;height:38px;font-size:16px}
+.ms.lg{width:42px;height:42px;font-size:14px}
+.mini.nw{flex-wrap:nowrap}
+.msep{width:2px;height:26px;background:#DDE1E7;margin:0 3px;border-radius:2px}
+.hero .msep{background:rgba(255,255,255,.35)}
+/* buttons */
+.btn{border:0;border-radius:16px;font-weight:900;font-size:17px;padding:15px 16px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s,opacity .2s;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.big{font-size:19px;padding:19px;border-radius:18px}
+.green{background:var(--g);color:#fff;box-shadow:0 8px 18px rgba(13,160,90,.28)}
+.blue{background:var(--p);color:#fff;box-shadow:0 8px 18px rgba(27,77,219,.28)}
+.soft-g{background:var(--gl);color:var(--gd)}
+.soft-b{background:var(--pl);color:var(--p)}
+.soft-y{background:var(--goldl);color:var(--goldd)}
+.soft-r{background:var(--redl);color:var(--red)}
+.ghost{background:#F3F4F6;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.row3 .btn{font-size:14px;padding:12px 6px}
+.stack>*+*{margin-top:10px}
+.link{background:none;border:0;color:var(--p);font-weight:800;cursor:pointer;padding:10px;width:100%;font-size:16px}
+.sticky{position:sticky;bottom:84px;padding:14px 0 4px;background:linear-gradient(rgba(255,255,255,0),#fff 35%);z-index:5}
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(16,24,40,.04)}
+.card+.card{margin-top:12px}
+.card h3{font-size:18px;font-weight:900}
+.bet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.bet-h b{font-size:20px;font-weight:900}
+.bet-h small{display:block;color:var(--mut);font-weight:700;font-size:13px}
+.st{padding:6px 12px;border-radius:99px;font-weight:900;font-size:14px;white-space:nowrap}
+.st.paga{background:var(--gl);color:var(--gd)}
+.st.ag{background:var(--ambl);color:var(--amb)}
+.st.win{background:var(--gold);color:#3A2A00}
+.tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}
+.tab{border:0;background:#F3F4F6;border-radius:99px;padding:10px 16px;font-weight:900;cursor:pointer;white-space:nowrap;font-size:15px}
+.tab.on{background:var(--ink);color:#fff}
+.empty{text-align:center;padding:40px 10px}
+.empty .ic{font-size:54px;margin-bottom:10px}
+.empty p{color:var(--mut);margin:6px 0 18px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:16px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--mut);font-weight:700}
+.kv b{font-weight:900;text-align:right}
+.big-num{font-size:34px;font-weight:900;letter-spacing:-.5px}
+.split{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:14px 0 8px}
+.tier{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tier:last-child{border-bottom:0}
+.tier .badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;flex:none;font-size:15px}
+.tier .info{flex:1;min-width:0}
+.tier .info b{font-weight:900;font-size:17px}
+.tier .info small{display:block;color:var(--mut);font-weight:700;font-size:13px}
+.tier .val{text-align:right;font-weight:900;font-size:16px;white-space:nowrap}
+.tier .val small{display:block;color:var(--mut);font-weight:700;font-size:12px}
+.bar{height:8px;background:#EEF0F3;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--g);border-radius:99px;transition:width 1s linear}
+.note{background:var(--pl);color:#173B7A;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:700;margin-top:12px}
+.note.y{background:var(--ambl);color:#6B4300}
+.field{display:block;font-weight:800;font-size:15px;margin-bottom:14px}
+.field input,.field select{display:block;width:100%;margin-top:6px;border:2px solid var(--line);border-radius:14px;padding:15px 14px;font-size:18px;font-weight:700;background:#fff;outline:none}
+.field input:focus,.field select:focus{border-color:var(--p)}
+.tel{display:flex;margin-top:6px;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.tel:focus-within{border-color:var(--p)}
+.tel span{background:#F3F4F6;padding:15px 12px;font-weight:900;font-size:18px;display:flex;align-items:center;gap:6px}
+.tel input{border:0;margin:0;border-radius:0;flex:1;min-width:0}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:16px;margin:6px 0 16px;cursor:pointer}
+.check input{width:26px;height:26px;accent-color:var(--g);flex:none;margin-top:1px}
+.check a{color:var(--p);font-weight:900;text-decoration:underline;cursor:pointer}
+.err{color:var(--red);font-weight:800;font-size:15px;min-height:20px;margin-bottom:8px}
+/* login */
+.login{padding:36px 22px 30px;min-height:100vh;display:flex;flex-direction:column}
+.login-hero{text-align:center;margin:20px 0 28px}
+.login-hero h1{font-size:30px;font-weight:900}
+.login-hero p{color:var(--mut);font-size:17px;margin-top:6px}
+.feat{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.feat span{background:var(--pl);color:var(--p);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:800}
+.feat span.y{background:var(--goldl);color:var(--goldd)}
+.feat span.g{background:var(--gl);color:var(--gd)}
+/* pay */
+.center{text-align:center}
+.amt{font-size:40px;font-weight:900;color:var(--gd);margin:2px 0 10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#F1F3F6;border-radius:16px;padding:5px;margin:18px 0 14px}
+.seg button{border:0;background:none;border-radius:12px;padding:12px;font-weight:900;cursor:pointer;font-size:16px;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.mbway{background:linear-gradient(145deg,#1B1B1F,#33363D);color:#fff;border-radius:22px;padding:20px;text-align:left}
+.mbway .ph{width:54px;height:54px;border-radius:16px;background:#E30613;display:grid;place-items:center;font-size:26px;margin-bottom:12px}
+.mbway b{font-size:19px;font-weight:900;display:block}
+.mbway p{opacity:.85;font-weight:700;font-size:15px;margin-top:6px}
+.ref{border:2px solid var(--line);border-radius:20px;overflow:hidden;text-align:left}
+.ref .rr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);gap:10px}
+.ref .rr:last-child{border-bottom:0}
+.ref small{display:block;color:var(--mut);font-weight:800;font-size:13px}
+.ref .v{font-size:22px;font-weight:900;letter-spacing:.5px}
+.cp{border:0;background:var(--pl);color:var(--p);font-weight:900;border-radius:12px;padding:10px 14px;cursor:pointer;font-size:14px}
+.mbhead{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#F7F8FB;border-bottom:1px solid var(--line)}
+.mbhead i{width:42px;height:42px;border-radius:12px;background:var(--p);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px}
+.wait{display:flex;align-items:center;gap:12px;background:var(--ambl);border-radius:16px;padding:14px;margin-top:14px;text-align:left}
+.wait small{display:block;color:#6B4300;font-weight:700;font-size:14px}
+.spin{width:28px;height:28px;border-radius:50%;border:4px solid #F5D9A0;border-top-color:var(--amb);animation:sp .9s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ok-ic{width:92px;height:92px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:50px;margin:10px auto 14px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.receipt{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;text-align:left;box-shadow:0 6px 20px rgba(16,24,40,.06)}
+.receipt .rh{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:2px dashed var(--line);margin-bottom:6px}
+/* result */
+.win-card{border-radius:24px;padding:24px 20px;text-align:center;margin-top:16px}
+.win-card.yes{background:radial-gradient(circle at 80% 0%,rgba(245,180,0,.45),transparent 45%),linear-gradient(145deg,#0FA95E,#067341);color:#fff}
+.win-card.no{background:#F6F7F9}
+.win-card .t{font-size:23px;font-weight:900;line-height:1.25}
+.win-card .v{font-size:40px;font-weight:900;margin:8px 0 4px}
+.confetti{font-size:46px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mut);font-weight:800;font-size:13px;padding:8px 4px;border-bottom:2px solid var(--line)}
+td{padding:10px 4px;border-bottom:1px solid var(--line);font-weight:800;vertical-align:top}
+td.r,th.r{text-align:right}
+td small{display:block;color:var(--mut);font-weight:700;font-size:12px}
+.wl{font-size:14px;font-weight:700;color:#374151;padding:6px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px}
+/* nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,430px);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 2px calc(10px + env(safe-area-inset-bottom));z-index:30}
+.nav button{background:none;border:0;font-size:12px;font-weight:800;color:#8A919C;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative;padding:4px 0}
+.nav button.on{color:var(--p)}
+.nav svg{width:26px;height:26px}
+.dot{position:absolute;top:2px;right:calc(50% - 20px);width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #fff}
+#toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-120px);background:var(--ink);color:#fff;padding:14px 18px;border-radius:16px;font-weight:800;z-index:100;transition:transform .3s;max-width:min(92vw,400px);text-align:center;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#toast.on{transform:translate(-50%,0)}
+#modal{position:fixed;inset:0;z-index:90;display:none}
+#modal.on{display:block}
+.mbg{position:absolute;inset:0;background:rgba(15,20,30,.5);animation:fd .2s}
+.sheet{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,430px);background:#fff;border-radius:26px 26px 0 0;padding:10px 20px 26px;max-height:88vh;overflow:auto;animation:up .25s ease-out}
+.sheet .grab{width:44px;height:5px;background:#D9DDE3;border-radius:9px;margin:4px auto 14px}
+.sheet h3{font-size:22px;font-weight:900;margin-bottom:10px}
+.sheet p{color:#4B5563;font-size:15px;margin-bottom:10px}
+@keyframes up{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+@keyframes fd{from{opacity:0}}
+.demo-tag{display:inline-block;background:var(--ambl);color:var(--amb);font-size:12px;font-weight:900;border-radius:8px;padding:3px 8px;margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div id="app" class="phone"></div>
+<div id="toast"></div>
+<div id="modal"></div>
+<script>
+/* ===== Regras ===== */
+const PRICE=3, FEE=0.20, NUMS=5, STARS=2, MAXN=50, MAXS=12;
+/* 5 escalões de prémio do bolão */
+const TIERS=[
+ {id:1,name:'1.º Prémio',short:'5+2',rule:'5 números + 2 estrelas',pct:.40,color:'#E0A100',test:(n,s)=>n===5&&s===2},
+ {id:2,name:'2.º Prémio',short:'5+0/1',rule:'5 números + 0 ou 1 estrela',pct:.20,color:'#1B4DDB',test:(n,s)=>n===5},
+ {id:3,name:'3.º Prémio',short:'4+',rule:'4 números (com ou sem estrelas)',pct:.15,color:'#7C5CFF',test:(n,s)=>n===4},
+ {id:4,name:'4.º Prémio',short:'3+',rule:'3 números (com ou sem estrelas)',pct:.15,color:'#0DA05A',test:(n,s)=>n===3},
+ {id:5,name:'5.º Prémio',short:'2+ / 1+2',rule:'2 números (com ou sem estrelas) ou 1 número + 2 estrelas',pct:.10,color:'#F0708C',test:(n,s)=>n===2||(n===1&&s===2)}
+];
+const tierOf=(n,s)=>TIERS.find(t=>t.test(n,s))||null;
+/* Probabilidade exata de cada escalão por aposta (combinatória), derivada das próprias regras de TIERS:
+   P(n números certos) = C(5,n)·C(45,5−n)/C(50,5); P(s estrelas certas) = C(2,s)·C(10,2−s)/C(12,2) */
+const comb=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const TIER_P=(()=>{const p={};TIERS.forEach(t=>p[t.id]=0);
+  for(let n=0;n<=NUMS;n++)for(let s=0;s<=STARS;s++){const t=tierOf(n,s);if(t)p[t.id]+=comb(NUMS,n)*comb(MAXN-NUMS,NUMS-n)/comb(MAXN,NUMS)*comb(STARS,s)*comb(MAXS-STARS,STARS-s)/comb(MAXS,STARS)}
+  return p})();
+/* probabilidade de pelo menos 1 vencedor no escalão, com N apostas pagas */
+const pAny=(id,N)=>1-Math.pow(1-TIER_P[id],N);
+
+/* ===== Utilitários ===== */
+const WD=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+let eurFmt;try{eurFmt=new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR',useGrouping:'always'});eurFmt.format(1)}catch(e){eurFmt=new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'})}
+const eur=v=>eurFmt.format(+v||0);
+const pad=n=>String(n).padStart(2,'0');
+const bid=n=>'n.º '+String(n).padStart(4,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural=(n,s,p)=>n===1?s:p;
+/* "1 em 139 838 160" e percentagens legíveis (nunca mostra 0% ou 100% para algo que não é impossível/certo) */
+let intFmt;try{intFmt=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:0,useGrouping:'always'});intFmt.format(1)}catch(e){intFmt=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:0})}
+const oneIn=p=>'1 em '+intFmt.format(Math.round(1/p));
+const pctTxt=p=>p<0.001?'menos de 0,1%':p>0.999?'mais de 99,9%':(p*100).toFixed(1).replace('.',',')+'%';
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pickK(k,max,r=Math.random){const s=new Set();while(s.size<k)s.add(1+Math.floor(r()*max));return[...s].sort((a,b)=>a-b)}
+const randKey=r=>({n:pickK(NUMS,MAXN,r),s:pickK(STARS,MAXS,r)});
+const FIRST=['Ana','Bruno','Carla','Diogo','Inês','Francisco','Beatriz','Tiago','Mariana','João','Catarina','Rui','Sofia','Miguel','Joana','Pedro','Rita','Gonçalo','Leonor','Duarte','Matilde','Afonso','Marta','Rodrigo','Filipa','Tomás','Margarida','André','Sara','Nuno'];
+const LAST=['Silva','Santos','Ferreira','Pereira','Oliveira','Costa','Rodrigues','Martins','Jesus','Sousa','Fernandes','Gonçalves','Gomes','Lopes','Marques','Alves','Almeida','Ribeiro','Pinto','Carvalho'];
+function sampleBets(n,seed){const r=rng(seed),out=[],base=Date.now()-3*864e5;for(let i=1;i<=n;i++){const k=randKey(r);out.push({id:i,owner:FIRST[Math.floor(r()*FIRST.length)]+' '+LAST[Math.floor(r()*LAST.length)],mine:false,nums:k.n,stars:k.s,status:'paga',at:base+i*500000})}return out}
+function maskTel(v){const d=v.replace(/\D/g,'').slice(0,9);return [d.slice(0,3),d.slice(3,6),d.slice(6,9)].filter(Boolean).join(' ')}
+
+/* ===== Hora de Lisboa ===== */
+const TZ='Europe/Lisbon';
+const lisFmt=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+function lisParts(t){const p=lisFmt.formatToParts(new Date(t)),g=k=>+p.find(x=>x.type===k).value;return{y:g('year'),m:g('month')-1,d:g('day'),h:g('hour')%24,mi:g('minute'),s:g('second')}}
+function lisOffset(t){const p=lisParts(t);return Date.UTC(p.y,p.m,p.d,p.h,p.mi,p.s)-Math.floor(t/1000)*1000}
+function lisTime(y,m,d,h,mi){const g=Date.UTC(y,m,d,h,mi);let t=g-lisOffset(g);return g-lisOffset(t)}
+function isDrawDay(y,m,d){const w=new Date(Date.UTC(y,m,d)).getUTCDay();return w===2||w===5}
+function nextDraw(from=Date.now()){const p=lisParts(from);for(let i=0;i<9;i++){const dt=new Date(Date.UTC(p.y,p.m,p.d+i)),y=dt.getUTCFullYear(),m=dt.getUTCMonth(),d=dt.getUTCDate();if(isDrawDay(y,m,d)){const t=lisTime(y,m,d,20,0);if(t>from)return t}}return from+3*864e5}
+function concursoOf(t){const p=lisParts(t);let n=0;for(let x=Date.UTC(p.y,0,1);x<=Date.UTC(p.y,p.m,p.d);x+=864e5){const w=new Date(x).getUTCDay();if(w===2||w===5)n++}return{n,y:p.y}}
+const cname=c=>`${String(c.n).padStart(3,'0')}/${c.y}`;
+const fdt=t=>{const p=lisParts(t);return `${pad(p.d)}/${pad(p.m+1)}/${p.y} ${pad(p.h)}:${pad(p.mi)}`};
+function drawInfo(t){const p=lisParts(t),wd=new Date(Date.UTC(p.y,p.m,p.d)).getUTCDay(),loc=new Date(t);
+  const sameTZ=Intl.DateTimeFormat().resolvedOptions().timeZone===TZ||loc.getHours()===p.h;
+  return{label:`${WD[wd]}, ${pad(p.d)}/${pad(p.m+1)} · ${pad(p.h)}h${pad(p.mi)}`,local:sameTZ?'Hora de Lisboa':`Hora de Lisboa · ${pad(loc.getHours())}h${pad(loc.getMinutes())} no seu fuso horário`}}
+
+/* ===== Estado ===== */
+const KEY='bolaotrevo_v1';
+/* uid: identificador único do bolão (chave dos levantamentos); carry: acumulado herdado do bolão anterior, em € */
+function newBolao(draw,seed,withSample=true,carry=0){return{bolao:{uid:'b'+Date.now().toString(36)+'-'+seed,conc:concursoOf(draw),draw,status:'aberto',result:null,carry},bets:withSample?sampleBets(400,seed):[],nextId:withSample?401:1}}
+function fresh(){const d=nextDraw();return Object.assign({user:null,view:'login',sel:{n:[],s:[]},adm:{n:[],s:[]},payId:null,payMethod:'mbway',receiptId:null,betFilter:'todas',withdrawals:{}},newBolao(d,2026))}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.bolao||!Array.isArray(S.bets))S=fresh();
+if(S.view==='pay')S.view=S.user?'bets':'login';
+/* migração de dados gravados pela versão anterior: sem uid usa a chave antiga (concurso-ano), sem carry assume 0 */
+if(!S.bolao.uid)S.bolao.uid=`${S.bolao.conc.n}-${S.bolao.conc.y}`;
+S.bolao.carry=+S.bolao.carry||0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const first=()=>(S.user?.name||'').split(' ')[0];
+const myBets=()=>S.bets.filter(b=>b.mine).sort((a,b)=>b.id-a.id);
+const ck=()=>S.bolao.uid;
+/* apostas fecham na hora do sorteio, mesmo que o admin ainda não tenha apurado */
+const betsOpen=()=>S.bolao.status==='aberto'&&Date.now()<S.bolao.draw;
+/* só concorre aposta paga ANTES do sorteio (termos, item 6) */
+const eligible=b=>b.status==='paga'&&(b.paidAt||b.at)<S.bolao.draw;
+function stats(){const paid=S.bets.filter(eligible).length,pend=S.bets.filter(b=>b.status==='aguardando').length,total=paid*PRICE,carry=S.bolao.carry||0,prizeNew=total*(1-FEE);return{paid,pend,total,fee:total*FEE,carry,prizeNew,prize:prizeNew+carry}}
+
+/* ===== Apuramento =====
+   Contas em cêntimos inteiros: o que é pago aos vencedores + o acumulado fecha exatamente com o prémio total.
+   Cêntimos que sobram da divisão em partes iguais vão para o acumulado, em vez de desaparecerem. */
+function apurar(key){
+  const N=new Set(key.n),SS=new Set(key.s),st=stats(),paid=S.bets.filter(eligible);
+  paid.forEach(b=>{b.hn=b.nums.filter(x=>N.has(x)).length;b.hs=b.stars.filter(x=>SS.has(x)).length;const t=tierOf(b.hn,b.hs);b.tier=t?t.id:0;b.prize=0});
+  const prizeC=Math.round(st.prizeNew*100)+Math.round(st.carry*100);
+  let carryC=0,restC=0,usedC=0;
+  const tiers=TIERS.map((t,i)=>{
+    // o último escalão recebe o que faltar, para a soma das bases ser exatamente prizeC
+    const baseC=i<TIERS.length-1?Math.round(prizeC*t.pct):prizeC-usedC;usedC+=baseC;
+    const carryInC=carryC,poolC=baseC+carryC,w=paid.filter(b=>b.tier===t.id);let eachC=0;
+    if(w.length){eachC=Math.floor(poolC/w.length);restC+=poolC-eachC*w.length;w.forEach(b=>b.prize=eachC/100);carryC=0}else carryC=poolC;
+    return{id:t.id,name:t.name,short:t.short,rule:t.rule,pct:t.pct,color:t.color,base:baseC/100,carryIn:carryInC/100,pool:poolC/100,winners:w.map(b=>b.id),each:eachC/100};
+  });
+  S.bolao.result={n:[...key.n].sort((a,b)=>a-b),s:[...key.s].sort((a,b)=>a-b),tiers,acumulado:(carryC+restC)/100,sobra:restC/100,carry:st.carry,total:st.total,prize:prizeC/100,fee:st.fee,paid:st.paid,at:Date.now()};
+  S.bolao.status='apurado';save();
+}
+
+/* ===== UI ===== */
+const app=document.getElementById('app'),M=document.getElementById('modal'),T=document.getElementById('toast');
+let toastT;function toast(m){T.textContent=m;T.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>T.classList.remove('on'),2600)}
+function modal(h){M.innerHTML=`<div class="mbg" data-act="closeModal"></div><div class="sheet"><div class="grab"></div>${h}</div>`;M.classList.add('on')}
+function closeModal(){M.classList.remove('on');M.innerHTML=''}
+function go(v){S.view=v;save();render();window.scrollTo(0,0)}
+function rerender(){const y=window.scrollY;render();window.scrollTo(0,y)}
+const IC={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
+ bets:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6z"/><path d="M10 9v6"/></svg>',
+ dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ result:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
+ admin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>'
+};
+function nav(cur){
+  const ap=S.bolao.status==='apurado'&&myBets().some(b=>b.status==='paga');
+  const it=[['home','Apostar'],['bets','Apostas'],['dash','Bolão'],['result','Resultados'],['admin','Admin']];
+  return `<nav class="nav">${it.map(([k,l])=>`<button class="${cur===k?'on':''}" data-act="go" data-v="${k}">${IC[k]}${l}${k==='result'&&ap&&cur!=='result'?'<i class="dot"></i>':''}</button>`).join('')}</nav>`;
+}
+function topBar(sub){return `<header class="top"><div class="brand"><div class="logo">☘</div><div><b>Bolão Trevo</b><small>${sub||'Olá, '+esc(first())+' 👋'}</small></div></div><button class="avatar" data-act="profile" aria-label="Perfil">${esc((first()[0]||'?').toUpperCase())}</button></header>`}
+function cdHTML(){
+  const b=S.bolao;if(b.status==='apurado')return `<div class="full">✅ Concurso apurado — veja os resultados</div>`;
+  const ms=b.draw-Date.now();if(ms<=0)return `<div class="full">🎱 Sorteio realizado — a aguardar apuramento</div>`;
+  const s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+  return [[d,'dias'],[h,'horas'],[m,'min'],[x,'seg']].map(([v,l])=>`<div><b>${pad(v)}</b><small>${l}</small></div>`).join('');
+}
+function keyHTML(n,s,res,cls=''){
+  const N=res?new Set(res.n):null,SS=res?new Set(res.s):null;
+  return `<div class="mini ${cls.includes('lg')?'nw':''}">${n.map(x=>`<span class="mb ${cls} ${N?(N.has(x)?'hit':'miss'):''}">${pad(x)}</span>`).join('')}<span class="msep"></span>${s.map(x=>`<span class="ms ${cls} ${SS?(SS.has(x)?'hit':'miss'):''}">${pad(x)}</span>`).join('')}</div>`;
+}
+const hitsTxt=(n,s)=>`${n} ${plural(n,'número','números')} + ${s} ${plural(s,'estrela','estrelas')}`;
+
+/* ===== Ecrãs ===== */
+function vLogin(){
+  return `<div class="login">
+  <div class="login-hero"><div class="logo xl">☘</div><h1>Bolão Trevo</h1><p>O seu bolão por apenas 3 €. 5 números + 2 estrelas, sorteios às terças e sextas.</p>
+  <div class="feat"><span>📱 MB WAY</span><span class="g">🏧 Multibanco</span><span class="y">⭐ 5 escalões de prémio</span></div></div>
+  <form id="loginForm" novalidate>
+   <label class="field">Nome completo<input id="lname" autocomplete="name" placeholder="Ex.: Maria Fernandes" value="${esc(S._ln||'')}"></label>
+   <label class="field">Telemóvel<div class="tel"><span>🇵🇹 +351</span><input id="ltel" inputmode="numeric" autocomplete="tel-national" placeholder="912 345 678" value="${esc(S._lt||'')}"></div></label>
+   <label class="check"><input type="checkbox" id="lage"><span>Tenho 18 ou mais anos e aceito os <a data-act="terms">termos e condições</a></span></label>
+   <div id="lerr" class="err"></div>
+   <button class="btn big green" type="submit">Entrar</button>
+  </form>
+  <p class="mut center" style="font-size:13px;margin-top:auto;padding-top:24px">Protótipo demonstrativo · pagamentos simulados</p>
+  </div>`;
+}
+function vHome(){
+  const st=stats(),b=S.bolao,open=betsOpen(),di=drawInfo(b.draw),nn=S.sel.n.length,ns=S.sel.s.length,done=nn===NUMS&&ns===STARS;
+  const hero=`<section class="hero">
+   <div class="hero-top"><span class="pill">Concurso ${cname(b.conc)}</span><span class="pill ${open?'gold':''}">${open?'⭐ Apostas abertas':'🔒 Encerrado'}</span></div>
+   <div class="hero-draw">Sorteio ${di.label}</div><div class="hero-sub">${di.local}</div>
+   <div class="hero-grid"><div><small>Total angariado</small><b>${eur(st.total)}</b></div><div><small>Prémio total</small><b>${eur(st.prize)}</b></div><div><small>Apostas pagas</small><b>${st.paid}</b></div><div><small>Valor da aposta</small><b>${eur(PRICE)}</b></div></div>
+   <div class="cd" data-cd>${cdHTML()}</div></section>`;
+  // encerrado: ou já foi apurado, ou o sorteio já aconteceu e falta o admin apurar
+  const msg=b.status==='apurado'?`O concurso ${cname(b.conc)} já foi apurado. Veja se ganhou!`:`O sorteio do concurso ${cname(b.conc)} já foi realizado. Os resultados aparecem após o apuramento.`;
+  if(!open)return topBar()+`<main class="pad">${hero}<div class="card" style="margin-top:18px;text-align:center"><div style="font-size:44px">🏁</div><h3>Apostas encerradas</h3><p class="mut" style="margin:6px 0 14px">${msg}</p><button class="btn big blue" data-act="go" data-v="result">Ver resultados</button></div></main>`+nav('home');
+  const slotsN=Array.from({length:NUMS},(_,i)=>S.sel.n[i]?`<div class="slot f">${pad(S.sel.n[i])}</div>`:`<div class="slot">?</div>`).join('');
+  const slotsS=Array.from({length:STARS},(_,i)=>S.sel.s[i]?`<div class="sslot f">${pad(S.sel.s[i])}</div>`:`<div class="sslot">?</div>`).join('');
+  const grid=Array.from({length:MAXN},(_,i)=>i+1).map(x=>`<button class="ball ${S.sel.n.includes(x)?'on':''}" data-act="pick" data-k="n" data-x="${x}">${pad(x)}</button>`).join('');
+  const stars=Array.from({length:MAXS},(_,i)=>i+1).map(x=>`<button class="star ${S.sel.s.includes(x)?'on':''}" data-act="pick" data-k="s" data-x="${x}">${pad(x)}</button>`).join('');
+  const miss=[];if(nn<NUMS)miss.push(`${NUMS-nn} ${plural(NUMS-nn,'número','números')}`);if(ns<STARS)miss.push(`${STARS-ns} ${plural(STARS-ns,'estrela','estrelas')}`);
+  return topBar()+`<main class="pad">${hero}
+   <div class="sec-h"><h2>A sua chave</h2></div>
+   <div class="key">${slotsN}<span class="sep"></span>${slotsS}</div>
+   <div class="sec-h s"><h2>Escolha 5 números</h2><span class="count ${nn===NUMS?'ok':''}">${nn}/5</span></div>
+   <div class="grid">${grid}</div>
+   <div class="sec-h s"><h2>Escolha 2 estrelas</h2><span class="count s ${ns===STARS?'ok':''}">⭐ ${ns}/2</span></div>
+   <div class="stars">${stars}</div>
+   <div class="row2"><button class="btn soft-b" data-act="surp">🎲 Aposta aleatória</button><button class="btn ghost" data-act="clear">🧹 Limpar</button></div>
+   <div class="sticky"><button class="btn big green" data-act="bet" ${done?'':'disabled'}>${done?'Apostar por '+eur(PRICE):'Faltam '+miss.join(' e ')}</button></div>
+  </main>`+nav('home');
+}
+const mbRef=b=>{const r=String(830000000+b.id*7919%1e8).slice(0,9);return r.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3')};
+function vPay(){
+  const b=S.bets.find(x=>x.id===S.payId);if(!b)return vHome();
+  const mw=S.payMethod==='mbway';
+  return `<header class="top simple"><button class="back" data-act="payLater" aria-label="Voltar">←</button><b>Pagamento</b><span style="width:44px"></span></header>
+  <main class="pad center">
+   <small class="mut" style="font-weight:800">Aposta ${bid(b.id)} · Concurso ${cname(S.bolao.conc)}</small>
+   <div class="amt">${eur(PRICE)}</div>
+   <div style="display:flex;justify-content:center">${keyHTML(b.nums,b.stars)}</div>
+   <div class="seg"><button class="${mw?'on':''}" data-act="method" data-m="mbway">📱 MB WAY</button><button class="${!mw?'on':''}" data-act="method" data-m="mb">🏧 Multibanco</button></div>
+   ${mw?`<div class="mbway"><div class="ph">📱</div><b>Pedido enviado para +351 ${esc(S.user.tel)}</b><p>Abra a app MB WAY no seu telemóvel e confirme o pagamento de ${eur(PRICE)} ao Bolão Trevo.</p><p style="font-size:13px;opacity:.7">O pedido expira em 4 minutos.</p></div>
+       <button class="link" data-act="resend">Reenviar pedido MB WAY</button>`
+   :`<div class="ref"><div class="mbhead"><i>MB</i><div style="text-align:left"><b style="font-weight:900">Referência Multibanco</b><small>Pague no multibanco ou no homebanking</small></div></div>
+      <div class="rr"><div><small>Entidade</small><div class="v">99999</div></div><button class="cp" data-act="copy" data-t="99999">Copiar</button></div>
+      <div class="rr"><div><small>Referência</small><div class="v">${mbRef(b)}</div></div><button class="cp" data-act="copy" data-t="${mbRef(b).replace(/ /g,'')}">Copiar</button></div>
+      <div class="rr"><div><small>Montante</small><div class="v">${eur(PRICE)}</div></div><button class="cp" data-act="copy" data-t="${PRICE.toFixed(2).replace('.',',')}">Copiar</button></div></div>
+      <p class="mut" style="font-size:13px;font-weight:700;margin-top:8px">Entidade e referência fictícias (demonstração)</p>`}
+   <div class="wait"><div class="spin"></div><div><b>A aguardar pagamento…</b><small>Confirmação automática em <span id="pt">7</span>s (simulação)</small></div></div>
+   <div class="bar"><i id="pb" style="width:0%"></i></div>
+   <div style="margin-top:14px"><button class="btn soft-g" data-act="payNow">✅ Simular pagamento agora</button></div>
+   <button class="link" data-act="payLater">Pagar mais tarde</button>
+  </main>`;
+}
+function vReceipt(){
+  const b=S.bets.find(x=>x.id===S.receiptId);if(!b)return vHome();
+  return `<header class="top simple"><button class="back" data-act="go" data-v="home" aria-label="Voltar">←</button><b>Comprovativo</b><span style="width:44px"></span></header>
+  <main class="pad center">
+   <div class="ok-ic">✓</div>
+   <h2 style="font-size:26px">Pagamento confirmado!</h2>
+   <p class="mut" style="font-weight:700;margin-top:4px">A sua aposta já está a concorrer 🍀</p>
+   <div class="receipt">
+    <div class="rh"><div><small class="mut" style="font-weight:800">Número da aposta</small><div style="font-size:30px;font-weight:900">#${String(b.id).padStart(4,'0')}</div></div><span class="st paga">PAGA</span></div>
+    <div style="padding:10px 0 4px"><small class="mut" style="font-weight:800">A sua chave</small><div style="margin-top:8px">${keyHTML(b.nums,b.stars,null,'lg')}</div></div>
+    <div class="kv"><span>Concurso</span><b>${cname(S.bolao.conc)}</b></div>
+    <div class="kv"><span>Apostador</span><b>${esc(b.owner)}</b></div>
+    <div class="kv"><span>Telemóvel</span><b>+351 ${esc(S.user.tel)}</b></div>
+    <div class="kv"><span>Valor</span><b>${eur(PRICE)}</b></div>
+    <div class="kv"><span>Método</span><b>${b.method==='mb'?'Referência Multibanco':'MB WAY'}</b></div>
+    <div class="kv"><span>Data/hora (Lisboa)</span><b>${fdt(b.paidAt||b.at)}</b></div>
+    <div class="kv"><span>ID da transação</span><b style="font-size:13px">${esc(b.tx||'-')}</b></div>
+   </div>
+   <div class="stack" style="margin-top:18px">
+    <button class="btn big blue" data-act="go" data-v="bets">Ver as minhas apostas</button>
+    <button class="btn soft-g" data-act="go" data-v="home">Fazer nova aposta</button>
+    <button class="btn ghost" data-act="copyReceipt">📋 Copiar comprovativo</button>
+   </div>
+  </main>`;
+}
+function vBets(){
+  const all=myBets(),f=S.betFilter,isP=b=>b.status==='paga',list=all.filter(b=>f==='todas'||(f==='pagas'?isP(b):!isP(b)));
+  const r=S.bolao.result,ap=S.bolao.status==='apurado';
+  const cnt=k=>k==='todas'?all.length:all.filter(b=>k==='pagas'?isP(b):!isP(b)).length;
+  const tabs=[['todas','Todas'],['pagas','Pagas'],['pend','Pendentes']].map(([k,l])=>`<button class="tab ${f===k?'on':''}" data-act="filter" data-f="${k}">${l} (${cnt(k)})</button>`).join('');
+  let body;
+  if(!all.length)body=`<div class="empty"><div class="ic">🎟️</div><h2>Ainda não tem apostas</h2><p>Escolha 5 números e 2 estrelas e concorra no concurso ${cname(S.bolao.conc)}.</p><button class="btn big green" data-act="go" data-v="home">Fazer a minha aposta</button></div>`;
+  else if(!list.length)body=`<div class="empty"><div class="ic">🔎</div><p>Nenhuma aposta neste filtro.</p></div>`;
+  else body=list.map(b=>{
+    const paid=isP(b),sh=ap&&paid;
+    return `<div class="card">
+     <div class="bet-h"><div><b>#${String(b.id).padStart(4,'0')}</b><small>Concurso ${cname(S.bolao.conc)} · ${fdt(b.at)}</small></div>${sh&&b.prize>0?'<span class="st win">🏆 Premiada</span>':`<span class="st ${paid?'paga':'ag'}">${paid?'✓ Paga':'⏳ Pendente'}</span>`}</div>
+     ${keyHTML(b.nums,b.stars,sh?r:null)}
+     ${sh?`<div class="kv" style="margin-top:8px"><span>${hitsTxt(b.hn,b.hs)}</span><b style="color:${b.prize>0?'var(--gd)':'var(--mut)'}">${b.prize>0?eur(b.prize):'Sem prémio'}</b></div>`:''}
+     ${!paid?(betsOpen()?`<div class="row2" style="margin-top:12px"><button class="btn green" data-act="payBet" data-id="${b.id}">Pagar agora</button><button class="btn soft-r" data-act="cancelBet" data-id="${b.id}">Cancelar</button></div>`:`<div class="note y">⏳ Não foi paga antes do sorteio — não concorre neste concurso.</div><div style="margin-top:10px"><button class="btn soft-r" data-act="cancelBet" data-id="${b.id}">Remover</button></div>`):''}
+    </div>`}).join('');
+  return topBar('As minhas apostas')+`<main class="pad"><h2 style="margin-bottom:12px">As minhas apostas</h2>${all.length?`<div class="tabs">${tabs}</div>`:''}${body}</main>`+nav('bets');
+}
+function vDash(){
+  const st=stats(),r=S.bolao.result,ap=S.bolao.status==='apurado';
+  // escalão mais alto em que é mais provável do que não haver pelo menos 1 vencedor
+  const likely=st.paid?TIERS.find(t=>pAny(t.id,st.paid)>=0.5):null;
+  const rows=(ap?r.tiers:TIERS).map(t=>{
+    if(ap){const w=t.winners.length;return `<div class="tier"><div class="badge" style="background:${t.color}">${t.id}.º</div><div class="info"><b>${t.name} · ${Math.round(t.pct*100)}%</b><small>${w} ${plural(w,'vencedor','vencedores')}${t.carryIn>0?` · +${eur(t.carryIn)} do escalão acima`:''}</small></div><div class="val">${w?eur(t.each):'—'}<small>${w?'por vencedor':'passa p/ baixo'}</small></div></div>`}
+    return `<div class="tier"><div class="badge" style="background:${t.color}">${t.id}.º</div><div class="info"><b>${t.name} · ${Math.round(t.pct*100)}%</b><small>${t.rule}</small><small>🎯 Chance por aposta: ${oneIn(TIER_P[t.id])}</small>${st.paid?`<small>Hipótese de haver vencedor (${st.paid} apostas): <b style="color:var(--ink);font-size:inherit">${pctTxt(pAny(t.id,st.paid))}</b></small>`:''}<div class="bar"><i style="width:${t.pct*250}%;background:${t.color}"></i></div></div><div class="val">${eur(st.prize*t.pct)}<small>base do escalão</small></div></div>`;
+  }).join('');
+  return topBar('Painel do bolão')+`<main class="pad">
+   <section class="hero"><div class="hero-top"><span class="pill">Concurso ${cname(S.bolao.conc)}</span><span class="pill">${st.paid} apostas pagas</span></div>
+    <small style="display:block;margin-top:14px;font-weight:800;opacity:.9">Total angariado</small><div class="big-num">${eur(st.total)}</div>
+    <small style="font-weight:700;opacity:.85">${st.paid} apostas × ${eur(PRICE)}</small>
+    <div class="cd" data-cd>${cdHTML()}</div></section>
+   <div class="card" style="margin-top:16px"><h3>Distribuição do valor angariado</h3>
+    <div class="split"><div style="width:20%;background:#C5CBD3"></div><div style="width:80%;background:var(--g)"></div></div>
+    <div class="row2" style="margin-top:6px">
+     <div><small class="mut" style="font-weight:800">⚪ Comissão da app (20%)</small><div style="font-size:22px;font-weight:900">${eur(st.fee)}</div></div>
+     <div><small class="mut" style="font-weight:800">🟢 Prémio (80%)</small><div style="font-size:22px;font-weight:900;color:var(--gd)">${eur(st.prizeNew)}</div></div>
+    </div>
+    ${st.carry>0?`<div class="note y">💰 + ${eur(st.carry)} acumulado do bolão anterior · Prémio total ${eur(st.prize)}</div>`:''}</div>
+   <div class="card"><h3>${ap?'Prémios apurados por escalão':'Estimativa de prémio por escalão'}</h3>${rows}
+    ${ap&&r.acumulado>0?`<div class="note y">💰 ${eur(r.acumulado)} sem vencedores — acumula para o próximo bolão.</div>`:''}
+    <div class="note">ℹ️ Cada escalão é dividido em partes iguais pelos vencedores. Sem vencedores, o valor passa para o escalão abaixo (1.º → 2.º → 3.º → 4.º → 5.º). </div>
+    ${!ap&&likely?`<div class="note y">📊 Na prática: com ${st.paid} apostas pagas, o escalão mais alto com mais de 50% de hipótese de ter vencedor é o <b>${likely.name} (${likely.short})</b>. O valor dos escalões acima dele normalmente desce até lá.</div>`:''}
+   </div>
+  </main>`+nav('dash');
+}
+function vAdmin(){
+  const st=stats(),b=S.bolao,ap=b.status==='apurado',r=b.result,an=S.adm.n.length,as=S.adm.s.length,ok=an===NUMS&&as===STARS,hasMine=myBets().some(x=>x.status==='paga');
+  let html=topBar('Painel de administração')+`<main class="pad"><h2 style="margin-bottom:12px">Admin <span class="demo-tag">DEMO</span></h2>
+   <div class="card"><h3>Bolão atual</h3>
+    <div class="kv"><span>Concurso</span><b>${cname(b.conc)}</b></div>
+    <div class="kv"><span>Sorteio (Lisboa)</span><b>${fdt(b.draw)}</b></div>
+    <div class="kv"><span>Estado</span><b style="color:${ap?'var(--p)':betsOpen()?'var(--gd)':'var(--amb)'}">${ap?'Apurado':betsOpen()?'Aberto':'Fechado · a aguardar apuramento'}</b></div>
+    <div class="kv"><span>Apostas pagas / pendentes</span><b>${st.paid} / ${st.pend}</b></div>
+    <div class="kv"><span>Total angariado</span><b>${eur(st.total)}</b></div>
+    ${st.carry>0?`<div class="kv"><span>Acumulado do bolão anterior</span><b>${eur(st.carry)}</b></div>`:''}
+    <div class="kv"><span>Prémio${st.carry>0?' (80% + acumulado)':' (80%)'}</span><b style="color:var(--gd)">${eur(st.prize)}</b></div>
+   </div>`;
+  if(!ap){
+    const sN=Array.from({length:NUMS},(_,i)=>S.adm.n[i]?`<div class="slot f">${pad(S.adm.n[i])}</div>`:`<div class="slot">?</div>`).join('');
+    const sS=Array.from({length:STARS},(_,i)=>S.adm.s[i]?`<div class="sslot f">${pad(S.adm.s[i])}</div>`:`<div class="sslot">?</div>`).join('');
+    html+=`<div class="card"><h3>Inserir chave sorteada</h3><p class="mut" style="font-size:14px;margin:4px 0 12px;font-weight:700">5 números + 2 estrelas, ou use um atalho de teste.</p>
+     <div class="key">${sN}<span class="sep"></span>${sS}</div>
+     <p style="font-weight:900;margin:12px 0 8px">Números <span class="mut">(${an}/5)</span></p>
+     <div class="grid">${Array.from({length:MAXN},(_,i)=>i+1).map(x=>`<button class="ball ${S.adm.n.includes(x)?'on':''}" data-act="apick" data-k="n" data-x="${x}">${pad(x)}</button>`).join('')}</div>
+     <p style="font-weight:900;margin:16px 0 8px">Estrelas <span class="mut">(${as}/2)</span></p>
+     <div class="stars">${Array.from({length:MAXS},(_,i)=>i+1).map(x=>`<button class="star ${S.adm.s.includes(x)?'on':''}" data-act="apick" data-k="s" data-x="${x}">${pad(x)}</button>`).join('')}</div>
+     <div class="row3"><button class="btn soft-b" data-act="aRand">🎲 Aleatória</button><button class="btn soft-y" data-act="aFromBet">⭐ Gerar 1.º</button><button class="btn soft-b" data-act="aMine" ${hasMine?'':'disabled'}>👤 Minha</button></div>
+     <div style="margin-top:8px"><button class="btn ghost" data-act="aClear">Limpar</button></div>
+     <div style="margin-top:14px"><button class="btn big blue" data-act="apurar" ${ok?'':'disabled'}>${ok?'⚡ Apurar resultados':'Complete a chave'}</button></div>
+     ${st.pend?`<div class="note y">⏳ ${st.pend} ${plural(st.pend,'aposta pendente não entra','apostas pendentes não entram')} no apuramento.</div>`:''}
+    </div>`;
+  }else{
+    const byId=Object.fromEntries(S.bets.map(x=>[x.id,x]));
+    html+=`<div class="card"><h3>Resultado do apuramento</h3>
+     <div style="margin:12px 0">${keyHTML(r.n,r.s,null,'lg')}</div>
+     <table><thead><tr><th>Escalão</th><th class="r">Venc.</th><th class="r">Valor</th><th class="r">Cada um</th></tr></thead><tbody>
+     ${r.tiers.map(t=>`<tr><td>${t.name}<small>${t.short}</small></td><td class="r">${t.winners.length}</td><td class="r">${eur(t.pool)}${t.carryIn>0?`<small>+${eur(t.carryIn)} de cima</small>`:''}</td><td class="r" style="color:${t.winners.length?'var(--gd)':'var(--mut)'}">${t.winners.length?eur(t.each):'→ abaixo'}</td></tr>`).join('')}
+     </tbody></table>
+     ${r.acumulado>0?`<div class="note y">💰 Acumulado para o próximo bolão: <b>${eur(r.acumulado)}</b></div>`:''}
+     <div class="note">Total ${eur(r.total)} = ${r.paid} × ${eur(PRICE)} · Prémio ${eur(r.prize)} (80%${r.carry>0?` + ${eur(r.carry)} acumulado`:''}) · Comissão ${eur(r.fee)} (20%)${r.sobra>0?` · ${eur(r.sobra)} de arredondamento vai para o acumulado`:''}</div>
+    </div>`;
+    r.tiers.filter(t=>t.winners.length).forEach(t=>{
+      const shown=t.winners.slice(0,25);
+      html+=`<div class="card"><h3>Vencedores do ${t.name} (${t.winners.length})</h3><div style="margin-top:8px">${shown.map(id=>{const x=byId[id];return `<div class="wl"><span>#${String(id).padStart(4,'0')} · ${esc(x?.owner)} <span class="mut">(${x.hn}+${x.hs})</span>${x?.mine?' <b style="color:var(--p)">(você)</b>':''}</span><b style="color:var(--gd)">${eur(t.each)}</b></div>`}).join('')}${t.winners.length>25?`<p class="mut" style="font-size:13px;margin-top:6px">+ ${t.winners.length-25} vencedores</p>`:''}</div></div>`;
+    });
+    html+=`<div class="card"><button class="btn soft-b" data-act="reapurar">↩️ Anular apuramento</button></div>`;
+  }
+  const nd=nextDraw(Math.max(Date.now(),b.draw)+60000),np=lisParts(nd);
+  html+=`<div class="card"><h3>Criar novo bolão</h3><p class="mut" style="font-size:14px;margin:4px 0 12px;font-weight:700">Encerra o bolão atual e abre o concurso seguinte (sorteio às 20h00 de Lisboa).</p>
+    <label class="field">Data do sorteio<input id="nbDate" type="date" value="${np.y}-${pad(np.m+1)}-${pad(np.d)}"></label>
+    <label class="check"><input type="checkbox" id="nbSample" checked><span>Incluir 400 apostas de exemplo</span></label>
+    <button class="btn green" data-act="newBolao" ${ap?'':'disabled'}>➕ Criar novo bolão</button>
+    ${ap?'':`<div class="note y">Apure o concurso atual antes de criar o próximo.</div>`}
+   </div>
+   <div class="card"><button class="btn ghost" data-act="resetDemo">🔄 Repor dados de exemplo</button></div>
+  </main>`;
+  return html+nav('admin');
+}
+function vResult(){
+  const b=S.bolao,r=b.result,mine=myBets().filter(x=>x.status==='paga'),di=drawInfo(b.draw);
+  if(b.status!=='apurado'){
+    return topBar('Resultados')+`<main class="pad"><section class="hero"><div class="hero-top"><span class="pill">Concurso ${cname(b.conc)}</span><span class="pill">⏳ A aguardar</span></div>
+     <div class="hero-draw">${di.label}</div><div class="hero-sub">${di.local}</div><p style="font-weight:700;opacity:.92">Os resultados aparecem aqui assim que o bolão for apurado.</p><div class="cd" data-cd>${cdHTML()}</div></section>
+     <div class="card" style="margin-top:16px;text-align:center"><div style="font-size:42px">🍀</div><h3>${mine.length?`Tem ${mine.length} ${plural(mine.length,'aposta a concorrer','apostas a concorrer')}`:'Ainda não tem apostas pagas'}</h3>
+     <p class="mut" style="margin:6px 0 14px;font-weight:700">${mine.length?'Boa sorte! O resultado aparece aqui após o apuramento.':'Faça a sua aposta antes do sorteio.'}</p>
+     <button class="btn big ${mine.length?'blue':'green'}" data-act="go" data-v="${mine.length?'bets':'home'}">${mine.length?'Ver as minhas apostas':'Apostar agora'}</button></div></main>`+nav('result');
+  }
+  const won=Math.round(mine.reduce((s,x)=>s+(x.prize||0),0)*100)/100;
+  const best=mine.slice().sort((a,b)=>(b.prize||0)-(a.prize||0)||(b.hn-a.hn)||(b.hs-a.hs))[0];
+  const wd=S.withdrawals[ck()];
+  let me;
+  if(!mine.length)me=`<div class="win-card no"><div class="confetti">🎟️</div><div class="t">Não teve apostas pagas neste concurso</div><p class="mut" style="margin-top:6px;font-weight:700">Participe no próximo bolão!</p></div>`;
+  else if(won>0)me=`<div class="win-card yes"><div class="confetti">🎉⭐🎉</div><div class="t">Acertou em ${hitsTxt(best.hn,best.hs)} e ganhou</div><div class="v">${eur(won)}</div><p style="font-weight:700;opacity:.9">${mine.filter(x=>x.prize>0).length} de ${mine.length} ${plural(mine.length,'aposta premiada','apostas premiadas')}</p></div>
+    <div style="margin-top:14px">${wd?`<button class="btn big soft-g" data-act="showWd">✓ Levantamento pedido · ${esc(wd.proto)}</button>`:`<button class="btn big green" data-act="saque">💸 Pedir levantamento</button>`}</div>`;
+  else me=`<div class="win-card no"><div class="confetti">🍀</div><div class="t">Acertou em ${hitsTxt(best.hn,best.hs)} e ganhou ${eur(0)}</div><p class="mut" style="margin-top:6px;font-weight:700">Não foi desta. O prémio mínimo é 2 números, ou 1 número + 2 estrelas.</p></div>
+    <div style="margin-top:14px"><button class="btn big green" disabled>💸 Pedir levantamento</button></div>`;
+  return topBar('Resultados')+`<main class="pad">
+   <section class="hero"><div class="hero-top"><span class="pill">Concurso ${cname(b.conc)}</span><span class="pill">Apurado ${fdt(r.at)}</span></div>
+    <div class="hero-draw" style="margin-bottom:12px">Chave vencedora</div>${keyHTML(r.n,r.s,null,'w lg')}</section>
+   ${me}
+   ${mine.length?`<div class="sec-h"><h2>As suas apostas</h2></div>${mine.map(x=>`<div class="card"><div class="bet-h"><div><b>#${String(x.id).padStart(4,'0')}</b><small>${hitsTxt(x.hn,x.hs)}${x.tier?' · '+TIERS[x.tier-1].name:''}</small></div><b style="color:${x.prize>0?'var(--gd)':'var(--mut)'}">${x.prize>0?eur(x.prize):'—'}</b></div>${keyHTML(x.nums,x.stars,r)}</div>`).join('')}`:''}
+   <div class="sec-h"><h2>Vencedores por escalão</h2></div>
+   <div class="card">${r.tiers.map(t=>`<div class="tier"><div class="badge" style="background:${t.color}">${t.id}.º</div><div class="info"><b>${t.name}</b><small>${t.winners.length} ${plural(t.winners.length,'vencedor','vencedores')} · ${t.short}</small></div><div class="val">${t.winners.length?eur(t.each):'—'}<small>${t.winners.length?'cada':'sem vencedor'}</small></div></div>`).join('')}</div>
+  </main>`+nav('result');
+}
+
+/* ===== Render & pagamento ===== */
+let payTimer=null;
+function render(){
+  if(!S.user&&S.view!=='login')S.view='login';
+  if(S.view!=='pay'&&payTimer){clearInterval(payTimer);payTimer=null}
+  const V={login:vLogin,home:vHome,pay:vPay,receipt:vReceipt,bets:vBets,dash:vDash,admin:vAdmin,result:vResult}[S.view]||vHome;
+  app.innerHTML=V();
+  app.classList.toggle('nonav',['login','pay','receipt'].includes(S.view));
+  if(S.view==='pay')startPay();
+}
+function startPay(){
+  const b=S.bets.find(x=>x.id===S.payId);if(!b)return;
+  const TOTAL=7;let left=TOTAL;clearInterval(payTimer);
+  requestAnimationFrame(()=>{const pb=document.getElementById('pb');if(pb)pb.style.width=(100/TOTAL)+'%'});
+  payTimer=setInterval(()=>{left--;const pt=document.getElementById('pt'),pb=document.getElementById('pb');if(pt)pt.textContent=Math.max(left,0);if(pb)pb.style.width=Math.min(100,(TOTAL-left+1)/TOTAL*100)+'%';if(left<=0){clearInterval(payTimer);payTimer=null;confirmPay(b.id)}},1000);
+}
+function confirmPay(id){
+  const b=S.bets.find(x=>x.id===id);if(!b||b.status==='paga')return;
+  // revalida no momento da confirmação: o sorteio pode ter passado enquanto o pagamento estava em curso
+  if(!betsOpen()){toast('Apostas encerradas — pagamento não efetuado');go('bets');return}
+  b.status='paga';b.paidAt=Date.now();b.method=S.payMethod;b.tx=(S.payMethod==='mb'?'MB':'MBW')+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,8).toUpperCase();
+  S.receiptId=id;go('receipt');
+}
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg)}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?msg:'Não foi possível copiar')}}
+function ibanOk(v){const s=v.replace(/\s/g,'').toUpperCase();if(!/^PT50\d{21}$/.test(s))return false;const r=(s.slice(4)+s.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55);let m=0;for(const ch of r)m=(m*10+ +ch)%97;return m===1}
+function toggle(set,k,x,max,label){const arr=set[k],i=arr.indexOf(x);if(i>=0)arr.splice(i,1);else{if(arr.length>=max){toast(`Já escolheu ${max} ${label}`);return false}arr.push(x);arr.sort((a,b)=>a-b)}return true}
+
+/* ===== Ações ===== */
+const A={
+  go:d=>go(d.v), closeModal,
+  terms:(d,el,e)=>{e.preventDefault();modal(`<h3>Termos e condições</h3><p>1. Participação permitida apenas a maiores de 18 anos.</p><p>2. Cada aposta custa 3,00 € e é composta por 5 números (1 a 50) e 2 estrelas (1 a 12).</p><p>3. O bolão usa a chave sorteada no sorteio público de terça ou sexta-feira, às 20h00 de Lisboa.</p><p>4. Do total angariado, 20% é comissão da app e 80% constitui o prémio, distribuído em 5 escalões: 1.º (5+2) 40%, 2.º (5+0/1) 20%, 3.º (4 números) 15%, 4.º (3 números) 15% e 5.º (2 números ou 1+2) 10%.</p><p>5. Cada escalão é dividido em partes iguais pelos vencedores; sem vencedores, o valor passa para o escalão abaixo. Com poucas apostas, os escalões mais altos raramente têm vencedor e o seu valor desce para os inferiores; a chance de cada escalão está no Painel do bolão.</p><p>6. Só apostas pagas antes do sorteio entram no apuramento.</p><p>7. Protótipo demonstrativo: pagamentos e levantamentos são simulados.</p><button class="btn big green" data-act="acceptTerms" style="margin-top:8px">Li e aceito</button>`)},
+  acceptTerms:()=>{closeModal();const c=document.getElementById('lage');if(c)c.checked=true},
+  profile:()=>modal(`<h3>O meu perfil</h3><div class="kv"><span>Nome</span><b>${esc(S.user.name)}</b></div><div class="kv"><span>Telemóvel</span><b>+351 ${esc(S.user.tel)}</b></div><div class="kv"><span>Apostas</span><b>${myBets().length}</b></div><div class="stack" style="margin-top:16px"><button class="btn soft-r" data-act="logout">Terminar sessão</button><button class="btn ghost" data-act="closeModal">Fechar</button></div>`),
+  logout:()=>{closeModal();S.user=null;go('login')},
+  pick:d=>{const k=d.k,x=+d.x;if(toggle(S.sel,k,x,k==='n'?NUMS:STARS,k==='n'?'números':'estrelas')){save();rerender()}},
+  surp:()=>{const k=randKey();S.sel={n:k.n,s:k.s};save();rerender();toast('🎲 Aposta aleatória gerada!')},
+  clear:()=>{S.sel={n:[],s:[]};save();rerender()},
+  bet:()=>{
+    if(!betsOpen()){toast('Apostas encerradas');rerender();return}
+    if(S.sel.n.length!==NUMS||S.sel.s.length!==STARS){toast('Escolha 5 números e 2 estrelas');return}
+    const b={id:S.nextId++,owner:S.user.name,mine:true,nums:[...S.sel.n],stars:[...S.sel.s],status:'aguardando',at:Date.now()};
+    S.bets.push(b);S.sel={n:[],s:[]};S.payId=b.id;go('pay');
+  },
+  method:d=>{S.payMethod=d.m;save();rerender()},
+  resend:()=>{toast('📱 Pedido MB WAY reenviado');startPay()},
+  copy:d=>copy(d.t,'✅ Copiado!'),
+  payNow:()=>{clearInterval(payTimer);payTimer=null;confirmPay(S.payId)},
+  payLater:()=>{toast('Aposta guardada como "Pendente"');S.betFilter='todas';go('bets')},
+  payBet:d=>{if(!betsOpen()){toast('Apostas encerradas');rerender();return}S.payId=+d.id;go('pay')},
+  cancelBet:d=>modal(`<h3>Cancelar aposta #${String(d.id).padStart(4,'0')}?</h3><p>A aposta ainda não foi paga e será removida.</p><div class="row2"><button class="btn ghost" data-act="closeModal">Voltar</button><button class="btn soft-r" data-act="doCancel" data-id="${d.id}">Cancelar aposta</button></div>`),
+  doCancel:d=>{S.bets=S.bets.filter(b=>b.id!==+d.id);closeModal();save();rerender();toast('Aposta cancelada')},
+  copyReceipt:()=>{const b=S.bets.find(x=>x.id===S.receiptId);if(b)copy(`BOLÃO TREVO — COMPROVATIVO\nAposta #${String(b.id).padStart(4,'0')} · Concurso ${cname(S.bolao.conc)}\nNúmeros: ${b.nums.map(pad).join(' ')} · Estrelas: ${b.stars.map(pad).join(' ')}\nApostador: ${b.owner}\nValor: ${eur(PRICE)} (${b.method==='mb'?'Multibanco':'MB WAY'})\nData: ${fdt(b.paidAt)}\nID: ${b.tx}\nEstado: PAGA`,'✅ Comprovativo copiado!')},
+  filter:d=>{S.betFilter=d.f;save();rerender()},
+  apick:d=>{const k=d.k,x=+d.x;if(toggle(S.adm,k,x,k==='n'?NUMS:STARS,k==='n'?'números':'estrelas')){save();rerender()}},
+  aRand:()=>{const k=randKey();S.adm={n:k.n,s:k.s};save();rerender()},
+  aFromBet:()=>{const p=S.bets.filter(b=>b.status==='paga'&&!b.mine);if(!p.length){toast('Sem apostas de exemplo');return}const b=p[Math.floor(Math.random()*p.length)];S.adm={n:[...b.nums],s:[...b.stars]};save();rerender();toast(`Chave da aposta #${String(b.id).padStart(4,'0')} — terá 1.º prémio`)},
+  aMine:()=>{const b=myBets().find(x=>x.status==='paga');if(!b)return;S.adm={n:[...b.nums],s:[...b.stars]};save();rerender();toast(`Chave da sua aposta #${String(b.id).padStart(4,'0')}`)},
+  aClear:()=>{S.adm={n:[],s:[]};save();rerender()},
+  apurar:()=>{const st=stats();modal(`<h3>Apurar concurso ${cname(S.bolao.conc)}?</h3><p>Chave: <b>${S.adm.n.map(pad).join(' ')}</b> + ⭐ <b>${S.adm.s.map(pad).join(' ')}</b></p><p>${st.paid} apostas pagas · Prémio de ${eur(st.prize)}. As apostas serão encerradas.</p><div class="row2"><button class="btn ghost" data-act="closeModal">Voltar</button><button class="btn blue" data-act="doApurar">Apurar</button></div>`)},
+  doApurar:()=>{closeModal();apurar(S.adm);S.adm={n:[],s:[]};rerender();const w=S.bolao.result.tiers.reduce((s,t)=>s+t.winners.length,0);toast(`⚡ Apuramento concluído: ${w} ${plural(w,'aposta premiada','apostas premiadas')}`)},
+  // anular serve para corrigir chave mal digitada; não pode apagar levantamento já pedido.
+  // Se o sorteio já passou, betsOpen() mantém as apostas fechadas: ninguém aposta conhecendo o resultado.
+  reapurar:()=>{if(S.withdrawals[ck()]){toast('Já existe levantamento pedido — não é possível anular');return}const r=S.bolao.result;S.adm=r?{n:[...r.n],s:[...r.s]}:{n:[],s:[]};S.bets.forEach(b=>{delete b.hn;delete b.hs;delete b.tier;delete b.prize});S.bolao.result=null;S.bolao.status='aberto';save();rerender();toast(betsOpen()?'Apuramento anulado — bolão reaberto':'Apuramento anulado — apostas continuam fechadas')},
+  newBolao:()=>{
+    // sem apuramento, as apostas pagas do bolão atual seriam descartadas sem prémio nem devolução
+    if(S.bolao.status!=='apurado'){toast('Apure o concurso atual antes de criar o próximo');return}
+    const dt=document.getElementById('nbDate').value,smp=document.getElementById('nbSample').checked;
+    if(!dt){toast('Indique a data do sorteio');return}
+    const [y,m,d]=dt.split('-').map(Number);
+    if(!isDrawDay(y,m-1,d)){toast('Os sorteios são só às terças e sextas');return}
+    const draw=lisTime(y,m-1,d,20,0);
+    if(draw<=Date.now()){toast('A data do sorteio tem de ser futura');return}
+    S._nb={draw,smp};
+    const acc=S.bolao.result?.acumulado||0;
+    modal(`<h3>Criar concurso ${cname(concursoOf(draw))}?</h3><p>O bolão ${cname(S.bolao.conc)} será encerrado e as apostas atuais (incluindo as suas) serão arquivadas.</p><p>Sorteio: <b>${drawInfo(draw).label}</b>${smp?' · com 400 apostas de exemplo':' · sem apostas'}</p>${acc>0?`<p>💰 O acumulado de <b>${eur(acc)}</b> passa para o novo bolão.</p>`:''}<div class="row2"><button class="btn ghost" data-act="closeModal">Voltar</button><button class="btn green" data-act="doNewBolao">Criar</button></div>`);
+  },
+  doNewBolao:()=>{const nb=S._nb;if(!nb)return;closeModal();Object.assign(S,newBolao(nb.draw,nb.draw%100000,nb.smp,S.bolao.result?.acumulado||0));S.sel={n:[],s:[]};S.adm={n:[],s:[]};delete S._nb;save();go('home');toast(`✅ Concurso ${cname(S.bolao.conc)} aberto para apostas`)},
+  resetDemo:()=>modal(`<h3>Repor dados de exemplo?</h3><p>Volta ao próximo concurso com 400 apostas pagas (1 200,00 €). As suas apostas serão apagadas; a sessão mantém-se.</p><div class="row2"><button class="btn ghost" data-act="closeModal">Voltar</button><button class="btn blue" data-act="doReset">Repor</button></div>`),
+  doReset:()=>{const u=S.user;S=fresh();S.user=u;closeModal();go('home');toast('Dados de exemplo repostos')},
+  saque:()=>{
+    const won=Math.round(myBets().filter(x=>x.status==='paga').reduce((s,x)=>s+(x.prize||0),0)*100)/100;
+    modal(`<h3>Pedir levantamento</h3><div style="background:var(--gl);border-radius:16px;padding:14px;margin-bottom:14px"><small style="font-weight:800;color:var(--gd)">Valor a levantar</small><div style="font-size:30px;font-weight:900;color:var(--gd)">${eur(won)}</div></div>
+     <label class="field">Receber por<select id="wkType"><option value="mbway">MB WAY (telemóvel)</option><option value="iban">Transferência bancária (IBAN)</option></select></label>
+     <label class="field" id="wkLbl">Telemóvel MB WAY<input id="wkKey" value="${esc(S.user.tel)}" inputmode="numeric"></label>
+     <div id="wkErr" class="err"></div>
+     <button class="btn big green" data-act="doSaque">Confirmar levantamento</button><button class="link" data-act="closeModal">Cancelar</button>`);
+    document.getElementById('wkType').onchange=e=>{const iban=e.target.value==='iban',k=document.getElementById('wkKey');document.getElementById('wkLbl').firstChild.textContent=iban?'IBAN':'Telemóvel MB WAY';k.value=iban?'':S.user.tel;k.placeholder=iban?'PT50 0000 0000 0000 0000 0000 0':'912 345 678';k.inputMode=iban?'text':'numeric';document.getElementById('wkErr').textContent='';k.focus()};
+  },
+  doSaque:()=>{
+    const type=document.getElementById('wkType').value,key=document.getElementById('wkKey').value.trim(),err=document.getElementById('wkErr');
+    if(type==='mbway'&&!/^9\d{8}$/.test(key.replace(/\D/g,''))){err.textContent='Indique um telemóvel válido (9 dígitos, começa por 9)';return}
+    if(type==='iban'&&!ibanOk(key)){err.textContent='IBAN inválido — deve ser português (PT50 + 21 dígitos)';return}
+    const won=Math.round(myBets().filter(x=>x.status==='paga').reduce((s,x)=>s+(x.prize||0),0)*100)/100;
+    S.withdrawals[ck()]={value:won,type,key:type==='iban'?key.replace(/\s/g,'').toUpperCase().replace(/(.{4})/g,'$1 ').trim():'+351 '+maskTel(key),proto:'LV'+Date.now().toString().slice(-8),at:Date.now()};
+    save();rerender();A.showWd();
+  },
+  showWd:()=>{const w=S.withdrawals[ck()];if(!w)return;modal(`<div class="ok-ic" style="width:76px;height:76px;font-size:40px">✓</div><h3 style="text-align:center">Levantamento pedido!</h3><p style="text-align:center">${w.type==='iban'?'A transferência chega em 1 a 2 dias úteis':'Recebe no MB WAY em até 24 horas'} (simulação).</p><div class="kv"><span>Protocolo</span><b>${esc(w.proto)}</b></div><div class="kv"><span>Valor</span><b>${eur(w.value)}</b></div><div class="kv"><span>${w.type==='iban'?'IBAN':'MB WAY'}</span><b style="font-size:14px">${esc(w.key)}</b></div><div class="kv"><span>Pedido em</span><b>${fdt(w.at)}</b></div><div class="kv"><span>Estado</span><b style="color:var(--amb)">Em processamento</b></div><button class="btn big green" data-act="closeModal" style="margin-top:14px">OK</button>`)}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=A[el.dataset.act];if(f)f(el.dataset,el,e)});
+document.addEventListener('input',e=>{
+  if(e.target.id==='ltel'){e.target.value=maskTel(e.target.value);S._lt=e.target.value}
+  if(e.target.id==='lname')S._ln=e.target.value;
+  if(e.target.id==='wkKey'&&document.getElementById('wkType')?.value==='mbway')e.target.value=maskTel(e.target.value);
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='loginForm')return;e.preventDefault();
+  const name=document.getElementById('lname').value.trim().replace(/\s+/g,' '),tel=document.getElementById('ltel').value.replace(/\D/g,''),age=document.getElementById('lage').checked,err=document.getElementById('lerr');
+  if(name.split(' ').length<2||name.length<5){err.textContent='Indique o nome completo (nome e apelido)';return}
+  if(!/^9\d{8}$/.test(tel)){err.textContent='Indique um telemóvel válido (9 dígitos, começa por 9)';return}
+  if(!age){err.textContent='Confirme que tem 18 ou mais anos e aceita os termos';return}
+  S.user={name,tel:maskTel(tel)};delete S._ln;delete S._lt;
+  myBets().forEach(b=>b.owner=name);
+  go('home');toast(`Bem-vindo(a), ${name.split(' ')[0]}! 🍀`);
+});
+/* contagem a cada 1 s; quando o sorteio chega, redesenha o ecrã para fechar as apostas na hora */
+let wasOpen=betsOpen();
+setInterval(()=>{document.querySelectorAll('[data-cd]').forEach(el=>el.innerHTML=cdHTML());const o=betsOpen();if(o!==wasOpen){wasOpen=o;if(S.view!=='pay')rerender()}},1000);
+render();
+</script>
+</body>
+</html>

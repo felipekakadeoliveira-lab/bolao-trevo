@@ -1,0 +1,60 @@
+BOLÃO TREVO - protótipo de app mobile
+=====================================
+
+COMO ABRIR
+- Descompacte a pasta e dê dois cliques em index.html.
+  Abre em qualquer navegador (Chrome, Safari, Edge), no computador ou no celular.
+- Para ver como app de celular no computador: F12 > ícone de celular (modo dispositivo).
+
+COMO PUBLICAR NA INTERNET (grátis)
+- Netlify Drop (app.netlify.com/drop): arraste a pasta bolao-trevo-corrigido.
+- Ou GitHub Pages / Vercel: envie o index.html.
+
+O QUE ESTÁ INCLUÍDO
+- Um único arquivo (index.html) com HTML, CSS e JavaScript.
+- Precisa de internet apenas para a fonte Nunito; sem internet usa a fonte do sistema.
+- Os dados ficam salvos no navegador (localStorage). Para zerar: Admin > Repor dados de exemplo.
+
+TELAS
+1. Login (nome, telemóvel +351, maior de 18 anos)
+2. Apostar (5 números de 1-50 + 2 estrelas de 1-12, aposta aleatória, 3,00 €)
+3. Pagamento MB WAY / Referência Multibanco (simulado) + comprovativo
+4. As minhas apostas (Pagas / Pendentes)
+5. Painel do bolão (comissão 20%, prémio 80%, escalões)
+6. Admin (inserir chave, apurar, criar novo bolão)
+7. Resultados + pedir levantamento (MB WAY ou IBAN)
+
+REGRAS DE PRÉMIO (editáveis no início do script, constantes PRICE, FEE e TIERS)
+- Total = apostas pagas x 3 €; Prémio = Total x 0,80
+- 1.º (5+2) 40% | 2.º (5+0/1) 20% | 3.º (4 números) 15% | 4.º (3 números) 15% | 5.º (2 números ou 1+2) 10%
+- Escalão sem vencedores passa o valor para o escalão abaixo.
+- Se nem o 5.º escalão tiver vencedores, o valor acumula e entra no prémio do bolão seguinte.
+- Contas feitas em cêntimos: cêntimos que sobram da divisão vão para o acumulado.
+
+CORREÇÕES (26/11/2026)
+1. Apostas e pagamentos fecham na hora do sorteio, mesmo antes do apuramento.
+   Só entram no apuramento as apostas pagas antes do sorteio.
+2. O acumulado passa de fato para o bolão seguinte (antes, sumia).
+3. Cêntimos de arredondamento já não desaparecem: pago + acumulado = prémio, ao cêntimo.
+4. "Anular apuramento" não reabre apostas depois do sorteio e fica bloqueado
+   se já houver levantamento pedido (antes, apagava o pedido).
+5. Só é possível criar um novo bolão depois de apurar o atual
+   (antes, as apostas pagas eram descartadas sem prémio).
+6. Os levantamentos usam um identificador único por bolão (antes, um concurso
+   recriado com a mesma data herdava o levantamento do anterior).
+7. Removida a promessa "Avisamos por SMS" (não existe envio de SMS).
+
+TRANSPARÊNCIA DO PRÉMIO (26/11/2026)
+- O Painel do bolão mostra, por escalão, a chance real por aposta (ex.: 1.º = 1 em 139 838 160)
+  e a hipótese de haver pelo menos 1 vencedor com o número atual de apostas pagas.
+- Um aviso indica qual escalão costuma, na prática, receber o valor que desce dos de cima
+  (com 400 apostas: o 4.º, 3 números).
+- As chances são calculadas pelas próprias regras de TIERS: se mudar as regras, atualizam sozinhas.
+- Os termos (item 5) avisam que, com poucas apostas, os escalões altos raramente têm vencedor.
+- As regras de distribuição do dinheiro NÃO mudaram.
+
+IMPORTANTE
+- Pagamentos, entidade/referência Multibanco e levantamentos são SIMULADOS.
+- Para uso real é preciso um servidor (banco de dados compartilhado entre usuários),
+  integração com um provedor de pagamentos (MB WAY / Multibanco) e parecer jurídico
+  sobre jogos de sorte em Portugal.
